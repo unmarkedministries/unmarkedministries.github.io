@@ -21,7 +21,7 @@
   --ink:#24403E; --body:#3D5755; --on-dark:#E9F1EF; --on-dark-2:#D3E2DF;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
 body{margin:0;font-family:Jost,Arial,sans-serif;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased}
 a{color:var(--teal)}
 img,svg{max-width:100%}
@@ -517,6 +517,26 @@ var SEATS_FILLED = 11;
   var btn=document.querySelector('.menu-btn'),links=document.getElementById('nav-links');
   btn.addEventListener('click',function(){var o=links.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
   links.addEventListener('click',function(e){if(e.target.tagName==='A'){links.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
+
+  // menu and in-page links: land each section fully below the pinned header
+  var hdr=document.querySelector('header');
+  function goTo(id,smooth){
+    var el=document.getElementById(id); if(!el) return;
+    var y=el.getBoundingClientRect().top+window.pageYOffset-hdr.offsetHeight-12;
+    window.scrollTo({top:Math.max(0,y),behavior:smooth?'smooth':'auto'});
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href^="#"]'); if(!a) return;
+    var id=a.getAttribute('href').slice(1); if(!id||!document.getElementById(id)) return;
+    e.preventDefault(); goTo(id,true);
+    if(history.pushState) history.pushState(null,'','#'+id);
+  });
+  // arriving from another page (e.g. /#the120): re-check once photos and fonts have loaded
+  if(location.hash){
+    var id0=location.hash.slice(1);
+    goTo(id0,false);
+    window.addEventListener('load',function(){goTo(id0,false);setTimeout(function(){goTo(id0,false)},400);});
+  }
 
   // buttons pre-select the form topic
   var sel=document.getElementById('topic');
