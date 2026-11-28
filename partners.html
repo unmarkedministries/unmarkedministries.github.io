@@ -75,7 +75,11 @@ section{padding:96px 0}
 .bcard a{text-decoration:none}
 
 /* gratitude */
-.thanks{text-align:center}
+.thanks{text-align:center;background:var(--gold-lt)}
+.thanks .eyebrow{color:var(--teal-dk)}
+.thanks .privacy{color:var(--teal-dk)}
+.thanks .btn:not(.btn-solid){border-color:var(--teal-dk);color:var(--teal-dk)}
+.thanks .btn:not(.btn-solid):hover{background:var(--teal-dk);color:#fff}
 .thanks .wrap{max-width:820px;display:flex;flex-direction:column;align-items:center;gap:22px}
 .thanks blockquote{margin:0;font-family:Lora,Georgia,serif;font-style:italic;font-size:clamp(22px,2.8vw,28px);line-height:1.55;color:var(--teal)}
 .thanks .privacy{font-size:15px;line-height:1.6;color:var(--body);max-width:620px}
