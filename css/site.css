@@ -1,0 +1,53 @@
+/* =====================================================================
+   Unmarked Ministries, Inc. — shared header + footer for EVERY page.
+   Change the header or footer here only; every page picks it up.
+   ===================================================================== */
+
+/* ---------- header ---------- */
+.site-header,.site-header *,.site-footer,.site-footer *{box-sizing:border-box}
+.site-header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #E4ECEA;font-family:Jost,Arial,sans-serif}
+.site-header .sh-inner{max-width:1200px;margin:0 auto;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.site-header .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.site-header .brand img{display:block;flex:none;width:52px;height:52px}
+.site-header .brand-name{display:flex;flex-direction:column;gap:2px}
+.site-header .brand-name b{font-family:Lora,Georgia,serif;font-style:italic;font-weight:500;font-size:28px;color:#2F5D5A;line-height:1}
+.site-header .brand-name small{font-size:11px;letter-spacing:6px;color:#8A6D3B;font-weight:400}
+.site-header .nav-links{display:flex;align-items:center;gap:28px;font-size:16px}
+.site-header .nav-links a{text-decoration:none;color:#2F5D5A}
+.site-header .nav-links a[aria-current="page"]:not(.give){color:#8A6D3B}
+.site-header .nav-links a.give{display:inline-block;background:#2F5D5A;color:#fff;border:1.5px solid #2F5D5A;border-radius:999px;padding:12px 24px;font-weight:500;line-height:1.2;transition:background .2s,box-shadow .2s,transform .2s}
+.site-header .nav-links a.give:hover{background:#24403E;border-color:#24403E;transform:translateY(-1px);box-shadow:0 6px 16px -8px rgba(36,64,62,.45)}
+.site-header .nav-links a:focus-visible,.site-header .menu-btn:focus-visible{outline:3px solid #C9A66B;outline-offset:3px}
+.site-header .menu-btn{display:none;background:none;border:0;padding:8px;cursor:pointer;color:#2F5D5A}
+@media (max-width:1100px){
+  .site-header .menu-btn{display:block}
+  .site-header .nav-links{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;align-items:flex-start;gap:0;padding:8px 32px 24px;border-bottom:1px solid #E4ECEA}
+  .site-header .nav-links.open{display:flex}
+  .site-header .nav-links a{padding:12px 0;width:100%}
+  .site-header .nav-links a.give{width:auto;margin-top:8px;padding:12px 28px}
+}
+@media (max-width:640px){
+  .site-header .sh-inner{padding:12px 22px}
+  .site-header .nav-links{padding:8px 22px 24px}
+  .site-header .brand{gap:12px}
+  .site-header .brand img{width:44px;height:44px}
+  .site-header .brand-name b{font-size:24px}
+  .site-header .brand-name small{font-size:10px;letter-spacing:5px}
+}
+
+/* ---------- footer ---------- */
+.site-footer{background:#24403E;color:#D3E2DF;padding:72px 0 48px;font-family:Jost,Arial,sans-serif;font-size:16px;line-height:1.6;text-align:left}
+.site-footer .sf-inner{max-width:1200px;margin:0 auto;padding:0 32px}
+.site-footer p{margin:0;font-size:inherit;line-height:inherit;color:inherit;max-width:none;text-align:left}
+.site-footer .sf-cols{font-size:16px;line-height:1.6}
+.site-footer .sf-cols{display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px}
+.site-footer .foot-brand b{display:block;font-family:Lora,Georgia,serif;font-style:italic;font-weight:500;font-size:36px;color:#fff;line-height:1}
+.site-footer .foot-brand small{display:block;margin-top:10px;font-size:12px;line-height:1.4;letter-spacing:7px;color:#E3CFA6}
+.site-footer .foot-brand p{margin-top:16px;font-family:Lora,Georgia,serif;font-style:italic;font-size:17px;line-height:1.5}
+.site-footer .foot-contact{display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.6}
+.site-footer .foot-contact .sf-label{line-height:1.6;font-size:13px;letter-spacing:3px;color:#E3CFA6;font-weight:500;text-transform:uppercase}
+.site-footer a{color:#D3E2DF}
+.site-footer .sf-legal{margin-top:40px;border-top:1px solid #3E5E5B;padding-top:24px;font-size:14px;line-height:1.6;color:#B9CFCB}
+.site-footer .sf-legal-links{margin-top:10px}
+@media (max-width:640px){.site-footer{padding:56px 0 40px}.site-footer .sf-inner{padding:0 22px}}
+@media print{.site-header{position:static;border:0}.site-header .nav-links,.site-header .menu-btn{display:none!important}.site-header .sh-inner{padding:0 0 12px}.site-footer{display:none!important}}

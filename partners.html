@@ -25,14 +25,6 @@ h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:500;color:var(--teal);margin
 .btn-ghost{color:#fff;border-color:#fff}.btn-ghost:hover{background:rgba(255,255,255,.12)}
 .btn-solid{background:var(--teal);color:#fff}.btn-solid:hover{background:var(--teal-dk)}
 
-header{background:#fff;border-bottom:1px solid #E4ECEA}
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand b{display:block;font-family:Lora,Georgia,serif;font-style:italic;font-weight:500;font-size:26px;color:var(--teal);line-height:1}
-.brand small{display:block;font-size:10px;letter-spacing:6px;color:var(--gold-dk);margin-top:3px}
-.toplinks{display:flex;align-items:center;gap:22px;font-size:16px}
-.toplinks a{text-decoration:none}
-.toplinks .btn{color:#fff;padding:11px 22px;font-size:15px}
 
 /* hero */
 .hero{background:var(--teal);color:#fff;padding:96px 0 88px;text-align:center}
@@ -85,23 +77,30 @@ section{padding:96px 0}
 .thanks .privacy{font-size:15px;line-height:1.6;color:var(--body);max-width:620px}
 .cta{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
 
-footer{background:var(--teal-dk);color:#D3E2DF;padding:48px 0;text-align:center;font-size:14px;line-height:1.7}
-footer a{color:#D3E2DF}
-@media (max-width:640px){.wrap{padding:0 22px}section,.hero{padding:72px 0}.toplinks a:not(.btn){display:none}.empty{padding:34px 22px}}
+@media (max-width:640px){.wrap{padding:0 22px}section,.hero{padding:72px 0}.empty{padding:34px 22px}}
 @media (prefers-reduced-motion:no-preference){.plaque{animation:rise .6s ease both}@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}
 </style>
+<link rel="stylesheet" href="css/site.css?v=3">
 </head>
 <body>
-<header>
-  <div class="wrap top">
-    <a class="brand" href="/">
-      <img src="images/logo-mark.svg?v=2" width="44" height="44" alt="" aria-hidden="true" style="display:block;flex:none">
-      <span><b>Unmarked</b><small>MINISTRIE<span style="letter-spacing:0">S</span>,<span style="margin-left:.3em">INC.</span></small></span>
+<header class="site-header">
+  <div class="sh-inner">
+    <a href="/" class="brand" aria-label="Unmarked Ministries, Inc. home">
+      <img src="images/logo-mark.svg?v=2" width="52" height="52" alt="">
+      <span class="brand-name"><b>Unmarked</b><small>MINISTRIE<span style="letter-spacing:0">S</span>,<span style="margin-left:.3em">INC.</span></small></span>
     </a>
-    <nav class="toplinks" aria-label="Main">
-      <a href="/">Home</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav id="nav-links" class="nav-links" aria-label="Main">
+      <a href="/#mission">Our Mission</a>
+      <a href="/#pearl">The Pearl</a>
+      <a href="/#board">Our Board</a>
       <a href="/#the120">The 120</a>
-      <a href="giving-form.html" class="btn btn-solid">Give</a>
+      <a href="partners.html" aria-current="page">Partners</a>
+      <a href="/#involved">Get Involved</a>
+      <a href="/#contact">Contact</a>
+      <a href="giving-form.html" class="give">Give</a>
     </nav>
   </div>
 </header>
@@ -162,11 +161,18 @@ footer a{color:#D3E2DF}
 </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    Unmarked Ministries, Inc. · 217 Hobbs St, Suite 106, Tampa, FL 33619 · <a href="mailto:info@unmarkedministries.org">info@unmarkedministries.org</a><br>
-    A 501(c)(3) nonprofit organization, EIN 42-5130485.
-    <br><a href="terms.html">Terms of Use</a> · <a href="privacy.html">Privacy Policy</a> · <a href="cookies.html">Cookie Policy</a>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-cols">
+      <div class="foot-brand"><b>Unmarked</b><small>MINISTRIE<span style="letter-spacing:0">S</span>,<span style="margin-left:.3em">INC.</span></small><p>You were always worth everything.</p></div>
+      <div class="foot-contact">
+        <p class="sf-label">Contact</p>
+        <p>217 Hobbs St, Suite 106<br>Tampa, FL 33619</p>
+        <p><a href="mailto:info@unmarkedministries.org">info@unmarkedministries.org</a></p>
+        <p>National Human Trafficking Hotline: <a href="tel:18883737888">1-888-373-7888</a></p>
+      </div>
+    </div>
+    <div class="sf-legal">© <span id="yr">2026</span> Unmarked Ministries, Inc. is a 501(c)(3) nonprofit organization, EIN 42-5130485. Gifts are tax-deductible to the extent allowed by law.<div class="sf-legal-links"><a href="terms.html">Terms of Use</a> · <a href="privacy.html">Privacy Policy</a> · <a href="cookies.html">Cookie Policy</a></div></div>
   </div>
 </footer>
 
@@ -208,5 +214,6 @@ var BUSINESSES = [];
   } else { bg.hidden=true; document.getElementById('biz-empty').hidden=false; }
 }
 </script>
+<script src="js/site.js?v=2"></script>
 </body>
 </html>

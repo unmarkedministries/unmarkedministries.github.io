@@ -14,12 +14,6 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;font-family:Jost,Arial,sans-serif;color:var(--ink);background:var(--mist);-webkit-font-smoothing:antialiased}
 a{color:var(--teal)}
-header{background:#fff;border-bottom:1px solid #E4ECEA}
-.top{max-width:880px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand b{display:block;font-family:Lora,Georgia,serif;font-style:italic;font-weight:500;font-size:26px;color:var(--teal);line-height:1}
-.brand small{display:block;font-size:10px;letter-spacing:6px;color:var(--gold-dk);margin-top:3px}
-.back{font-size:15px;text-decoration:none}
 main{max-width:880px;margin:0 auto;padding:48px 24px 72px}
 article{background:#fff;border-radius:20px;padding:48px}
 .eyebrow{margin:0 0 10px;font-size:13px;letter-spacing:4px;color:var(--gold-dk);font-weight:500;text-transform:uppercase}
@@ -33,18 +27,30 @@ li{margin-bottom:6px}
 .note{background:#FBF6EC;border-left:4px solid var(--gold);border-radius:10px;padding:16px 20px;margin:18px 0}
 .note p{margin:0}
 .legal-nav{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:center;margin-top:28px;font-size:15px}
-footer{text-align:center;font-size:14px;color:var(--body);padding:0 24px 48px}
 @media (max-width:640px){article{padding:28px 20px}}
 </style>
+<link rel="stylesheet" href="css/site.css?v=3">
 </head>
 <body>
-<header>
-  <div class="top">
-    <a class="brand" href="/">
-      <img src="images/logo-mark.svg?v=2" width="44" height="44" alt="" aria-hidden="true" style="display:block;flex:none">
-      <span><b>Unmarked</b><small>MINISTRIE<span style="letter-spacing:0">S</span>,<span style="margin-left:.3em">INC.</span></small></span>
+<header class="site-header">
+  <div class="sh-inner">
+    <a href="/" class="brand" aria-label="Unmarked Ministries, Inc. home">
+      <img src="images/logo-mark.svg?v=2" width="52" height="52" alt="">
+      <span class="brand-name"><b>Unmarked</b><small>MINISTRIE<span style="letter-spacing:0">S</span>,<span style="margin-left:.3em">INC.</span></small></span>
     </a>
-    <a class="back" href="/">← Back to the website</a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <nav id="nav-links" class="nav-links" aria-label="Main">
+      <a href="/#mission">Our Mission</a>
+      <a href="/#pearl">The Pearl</a>
+      <a href="/#board">Our Board</a>
+      <a href="/#the120">The 120</a>
+      <a href="partners.html">Partners</a>
+      <a href="/#involved">Get Involved</a>
+      <a href="/#contact">Contact</a>
+      <a href="giving-form.html" class="give">Give</a>
+    </nav>
   </div>
 </header>
 <main>
@@ -108,6 +114,20 @@ footer{text-align:center;font-size:14px;color:var(--body);padding:0 24px 48px}
 <nav class="legal-nav" aria-label="Legal"><a href="terms.html">Terms of Use</a><a href="privacy.html">Privacy Policy</a><a href="cookies.html">Cookie Policy</a></nav>
 </article>
 </main>
-<footer>Unmarked Ministries, Inc. · 217 Hobbs St, Suite 106, Tampa, FL 33619 · <a href="mailto:info@unmarkedministries.org">info@unmarkedministries.org</a></footer>
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-cols">
+      <div class="foot-brand"><b>Unmarked</b><small>MINISTRIE<span style="letter-spacing:0">S</span>,<span style="margin-left:.3em">INC.</span></small><p>You were always worth everything.</p></div>
+      <div class="foot-contact">
+        <p class="sf-label">Contact</p>
+        <p>217 Hobbs St, Suite 106<br>Tampa, FL 33619</p>
+        <p><a href="mailto:info@unmarkedministries.org">info@unmarkedministries.org</a></p>
+        <p>National Human Trafficking Hotline: <a href="tel:18883737888">1-888-373-7888</a></p>
+      </div>
+    </div>
+    <div class="sf-legal">© <span id="yr">2026</span> Unmarked Ministries, Inc. is a 501(c)(3) nonprofit organization, EIN 42-5130485. Gifts are tax-deductible to the extent allowed by law.<div class="sf-legal-links"><a href="terms.html">Terms of Use</a> · <a href="privacy.html">Privacy Policy</a> · <a href="cookies.html">Cookie Policy</a></div></div>
+  </div>
+</footer>
+<script src="js/site.js?v=2"></script>
 </body>
 </html>

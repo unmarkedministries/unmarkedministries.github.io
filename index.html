@@ -48,25 +48,6 @@ section{padding:104px 0}
 .btn-ghost:hover{background:rgba(255,255,255,.12)}
 .grid{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
 
-/* header */
-header{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid #E4ECEA}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:16px;padding-bottom:16px}
-.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
-.brand-name{display:flex;flex-direction:column;gap:2px}
-.brand-name b{font-family:Lora,Georgia,serif;font-style:italic;font-weight:500;font-size:28px;color:var(--teal);line-height:1}
-.brand-name small{font-size:11px;letter-spacing:6px;color:var(--gold-dk)}
-.nav-links{display:flex;align-items:center;gap:28px;font-size:16px}
-.nav-links a{text-decoration:none;color:var(--teal)}
-.nav-links a.btn{color:#fff;padding:12px 24px;font-size:16px}
-.menu-btn{display:none;background:none;border:0;padding:8px;cursor:pointer;color:var(--teal)}
-@media (max-width:1100px){
-  .menu-btn{display:block}
-  .nav-links{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;align-items:flex-start;gap:0;padding:8px 32px 24px;border-bottom:1px solid #E4ECEA}
-  .nav-links.open{display:flex}
-  .nav-links a{padding:12px 0;width:100%}
-  .nav-links a.btn{width:auto;margin-top:8px;padding:12px 28px}
-}
-
 /* hero */
 .hero{display:flex;flex-wrap:wrap;align-items:center;gap:64px}
 .hero-copy{flex:1 1 480px;display:flex;flex-direction:column;gap:24px}
@@ -195,30 +176,19 @@ form button{justify-self:start;cursor:pointer;font-family:inherit}
 .privacy{font-size:14px;line-height:1.6;color:var(--body)}
 @media (max-width:640px){.card.coral{padding:29px 23px}.mission-text{font-size:23px}.vision-text{font-size:19px}form{grid-template-columns:1fr} .card,.refer{padding:32px 26px} section{padding:80px 0} .wrap{padding:0 22px}}
 
-/* footer */
-footer{background:var(--teal-dk);color:var(--on-dark-2);padding:72px 0 48px}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px}
-.foot-brand b{display:block;font-family:Lora,Georgia,serif;font-style:italic;font-weight:500;font-size:36px;color:#fff;line-height:1}
-.foot-brand small{display:block;margin-top:10px;font-size:12px;letter-spacing:7px;color:var(--gold-lt)}
-.foot-brand p{margin-top:16px;font-family:Lora,Georgia,serif;font-style:italic;font-size:17px}
-.foot-contact{display:flex;flex-direction:column;gap:8px;font-size:16px;line-height:1.6}
-.foot-contact .eyebrow{font-size:13px;letter-spacing:3px;color:var(--gold-lt)}
-.foot-contact a{color:var(--on-dark-2)}
-.legal-links{margin-top:10px}
-.legal-links a{color:#D3E2DF}
-.legal{margin-top:40px;border-top:1px solid #3E5E5B;padding-top:24px;font-size:14px;line-height:1.6;color:#B9CFCB}
 </style>
+<link rel="stylesheet" href="css/site.css?v=3">
 </head>
 <body>
 
-<header>
-  <div class="wrap nav">
+<header class="site-header">
+  <div class="sh-inner">
     <a href="#top" class="brand" aria-label="Unmarked Ministries, Inc. home">
-      <img src="images/logo-mark.svg?v=2" width="52" height="52" alt="" aria-hidden="true" style="display:block;flex:none">
+      <img src="images/logo-mark.svg?v=2" width="52" height="52" alt="">
       <span class="brand-name"><b>Unmarked</b><small>MINISTRIE<span style="letter-spacing:0">S</span>,<span style="margin-left:.3em">INC.</span></small></span>
     </a>
     <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <nav id="nav-links" class="nav-links" aria-label="Main">
       <a href="#mission">Our Mission</a>
@@ -228,7 +198,7 @@ footer{background:var(--teal-dk);color:var(--on-dark-2);padding:72px 0 48px}
       <a href="partners.html">Partners</a>
       <a href="#involved">Get Involved</a>
       <a href="#contact">Contact</a>
-      <a href="giving-form.html" class="btn btn-solid">Give</a>
+      <a href="giving-form.html" class="give">Give</a>
     </nav>
   </div>
 </header>
@@ -479,18 +449,18 @@ footer{background:var(--teal-dk);color:var(--on-dark-2);padding:72px 0 48px}
 </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="foot">
+<footer class="site-footer">
+  <div class="sf-inner">
+    <div class="sf-cols">
       <div class="foot-brand"><b>Unmarked</b><small>MINISTRIE<span style="letter-spacing:0">S</span>,<span style="margin-left:.3em">INC.</span></small><p>You were always worth everything.</p></div>
       <div class="foot-contact">
-        <p class="eyebrow">Contact</p>
+        <p class="sf-label">Contact</p>
         <p>217 Hobbs St, Suite 106<br>Tampa, FL 33619</p>
         <p><a href="mailto:info@unmarkedministries.org">info@unmarkedministries.org</a></p>
         <p>National Human Trafficking Hotline: <a href="tel:18883737888">1-888-373-7888</a></p>
       </div>
     </div>
-    <div class="legal">© <span id="yr">2026</span> Unmarked Ministries, Inc. is a 501(c)(3) nonprofit organization, EIN 42-5130485. Gifts are tax-deductible to the extent allowed by law.<div class="legal-links"><a href="terms.html">Terms of Use</a> · <a href="privacy.html">Privacy Policy</a> · <a href="cookies.html">Cookie Policy</a></div></div>
+    <div class="sf-legal">© <span id="yr">2026</span> Unmarked Ministries, Inc. is a 501(c)(3) nonprofit organization, EIN 42-5130485. Gifts are tax-deductible to the extent allowed by law.<div class="sf-legal-links"><a href="terms.html">Terms of Use</a> · <a href="privacy.html">Privacy Policy</a> · <a href="cookies.html">Cookie Policy</a></div></div>
   </div>
 </footer>
 
@@ -510,16 +480,11 @@ var SEATS_FILLED = 11;
   }
   svg.innerHTML=out;
   document.getElementById('seat-count').textContent=SEATS_FILLED;
-  document.getElementById('yr').textContent=new Date().getFullYear();
 
 
-  // mobile menu
-  var btn=document.querySelector('.menu-btn'),links=document.getElementById('nav-links');
-  btn.addEventListener('click',function(){var o=links.classList.toggle('open');btn.setAttribute('aria-expanded',o)});
-  links.addEventListener('click',function(e){if(e.target.tagName==='A'){links.classList.remove('open');btn.setAttribute('aria-expanded','false')}});
 
   // menu and in-page links: land each section fully below the pinned header
-  var hdr=document.querySelector('header');
+  var hdr=document.querySelector('.site-header');
   function goTo(id,smooth){
     var el=document.getElementById(id); if(!el) return;
     var y=el.getBoundingClientRect().top+window.pageYOffset-hdr.offsetHeight-12;
@@ -545,5 +510,6 @@ var SEATS_FILLED = 11;
   });
 })();
 </script>
+<script src="js/site.js?v=2"></script>
 </body>
 </html>
