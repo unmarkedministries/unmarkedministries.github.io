@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Giving Form | Unmarked Ministries, Inc.</title>
-<meta name="description" content="Give to Unmarked Ministries, Inc. Fill out our giving form online or print it to sign and mail. Join The 120 and help survivors of sex trafficking live unmarked and free.">
+<title>Give | Unmarked Ministries, Inc.</title>
+<meta name="description" content="Give to Unmarked Ministries, Inc. securely online through Givebutter. Join The 120 and help survivors of sex trafficking live unmarked and free.">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -74,6 +74,12 @@ input:focus{outline:2px solid #7FA9A3;border-color:#7FA9A3}
 @media (max-width:760px){.need{padding:28px 22px}.need-top,.need-points{grid-template-columns:minmax(0,1fr)}.need-goal b{font-size:44px}}
 @media (prefers-reduced-motion:reduce){.need-goal .bar i{transition:none}}
 /* Print: a clean, signable paper form */
+.give-online{background:#fff;border:3px solid var(--gold);border-radius:22px;padding:40px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.give-online h2{border:0;padding:0;font-size:clamp(28px,4vw,36px);color:var(--teal)}
+.give-online p{max-width:560px}
+@media (max-width:640px){.give-online{padding:29px 23px}}
+.btn.solid{background:var(--teal);color:#fff;margin:8px 0 4px}
+.btn.solid:hover{background:var(--teal-dk);border-color:var(--teal-dk)}
 @media print{
   @page{margin:0.5in 0.6in}
   body{background:#fff;font-size:11pt}
@@ -128,8 +134,8 @@ input:focus{outline:2px solid #7FA9A3;border-color:#7FA9A3}
 <div class="sheet">
   <div style="display:flex;flex-direction:column;gap:12px">
     <p class="eyebrow">Unmarked Ministries, Inc.</p>
-    <h1>Giving Form</h1>
-    <p class="screen-only note">Fill this out and send it to us online, or print it to sign by hand and mail it in. Individuals, families, churches, and businesses are all welcome.</p>
+    <h1>Give</h1>
+    <p class="screen-only note">Every gift helps survivors of sex trafficking live unmarked and free. Individuals, families, churches, and businesses are all welcome.</p>
   </div>
 
   <section class="need" id="first-need" aria-labelledby="need-title">
@@ -146,7 +152,7 @@ input:focus{outline:2px solid #7FA9A3;border-color:#7FA9A3}
         <!-- Progress shows once LASER_RAISED (bottom of page) is above 0 -->
         <div class="bar" id="laser-bar" hidden><i></i></div>
         <p class="raised" id="laser-raised" hidden></p>
-        <a href="#give-form" class="btn gold">Give toward the laser</a>
+        <a href="https://givebutter.com/unmarked-founding-campaign" class="btn gold">Give toward the laser</a>
       </div>
     </div>
     <div class="need-points">
@@ -177,78 +183,13 @@ input:focus{outline:2px solid #7FA9A3;border-color:#7FA9A3}
     </div>
   </section>
 
-  <form id="give-form" method="POST" action="https://api.web3forms.com/submit" style="display:flex;flex-direction:column;gap:32px">
-    <input type="hidden" name="access_key" value="6fc4c3d0-54f8-4e65-a68c-8790bbff61cc">
-      <input type="hidden" name="subject" value="New giving form from unmarkedministries.org">
-      <input type="hidden" name="from_name" value="Unmarked Ministries Website">
-      <input type="hidden" name="redirect" value="https://unmarkedministries.org/thank-you.html">
-      <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-    <h2>Giving Form</h2>
-
-    <fieldset>
-      <legend>Donor information</legend>
-      <div class="grid">
-        <label class="f full">Organization (if giving as a church or business)<input type="text" name="Organization" autocomplete="organization"></label>
-        <label class="f full">Name<input type="text" name="Name" autocomplete="name" required></label>
-        <label class="f full">Address<input type="text" name="Address" autocomplete="street-address"></label>
-        <label class="f full">City, State, ZIP<input type="text" name="City, State, ZIP"></label>
-        <label class="f">Phone<input type="tel" name="Phone" autocomplete="tel"></label>
-        <label class="f">Email<input type="email" name="email" autocomplete="email" required></label>
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <legend>Gift amount</legend>
-      <div class="opts">
-        <label class="opt"><input type="radio" name="Gift amount" value="$1,000 (join The 120)"> $1,000 (join The 120)</label>
-        <label class="opt"><input type="radio" name="Gift amount" value="$2,000 (two seats in The 120)"> $2,000 (two seats in The 120)</label>
-        <label class="opt"><input type="radio" name="Gift amount" value="$500"> $500</label>
-        <label class="opt"><input type="radio" name="Gift amount" value="$85 per month for one year"> $85 per month for one year</label>
-        <label class="opt"><input type="radio" name="Gift amount" value="Other"> Other amount: $<input type="text" class="inline" name="Other amount" inputmode="decimal" aria-label="Other amount"></label>
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <legend>Type of gift</legend>
-      <div class="opts">
-        <label class="opt"><input type="radio" name="Type of gift" value="One-time gift"> One-time gift</label>
-        <label class="opt"><input type="radio" name="Type of gift" value="Recurring yearly"> Recurring yearly</label>
-        <label class="opt"><input type="radio" name="Type of gift" value="Pledge in installments"> Pledge, paid in installments: <input type="text" class="inline" name="Number of payments" inputmode="numeric" aria-label="Number of payments"> payments of $<input type="text" class="inline" name="Payment amount" inputmode="decimal" aria-label="Payment amount"></label>
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <legend>Payment method</legend>
-      <div class="opts">
-        <label class="opt"><input type="radio" name="Payment method" value="Check"> Check payable to Unmarked Ministries, Inc., mailed to 217 Hobbs St, Suite 106, Tampa, FL 33619</label>
-        <label class="opt"><input type="radio" name="Payment method" value="Bank transfer"> Bank transfer (ACH or wire): we'll email you secure transfer details</label>
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <legend>Recognition</legend>
-      <div class="opts">
-        <label class="opt"><input type="radio" name="Recognition" value="May list as a supporter"> You may list our name as a supporter.</label>
-        <label class="opt"><input type="radio" name="Recognition" value="Keep anonymous"> Please keep our gift anonymous.</label>
-      </div>
-    </fieldset>
-
-    <fieldset>
-      <legend>Signature</legend>
-      <div class="sig">
-        <label class="f">Authorized signature <span class="screen-only" style="font-weight:400;color:var(--body)">(type your full name to sign online)</span><input type="text" name="Signature"></label>
-        <label class="f">Date<input type="text" name="Date" placeholder="MM/DD/YYYY"></label>
-        <label class="f full">Printed name<input type="text" name="Printed name"></label>
-      </div>
-    </fieldset>
-
-    <div class="actions">
-      <button type="submit" class="btn solid">Send my giving form</button>
-      <button type="button" class="btn line" onclick="window.print()">Print to sign and mail</button>
-    </div>
-    <p class="thanks">Thank you for helping survivors live unmarked and free.</p>
-    <p class="screen-only note" style="text-align:center">Your information is used only to process and acknowledge your gift. See our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Use</a>.</p>
-  </form>
+  <section class="give-online" id="give-form" aria-labelledby="give-online-title">
+    <p class="eyebrow">The Founding Campaign</p>
+    <h2 id="give-online-title">Be One of the&nbsp;120</h2>
+    <p>Give securely online through Givebutter, our giving partner. Your tax receipt arrives by email.</p>
+    <a class="btn solid" href="https://givebutter.com/unmarked-founding-campaign">Give now</a>
+    <p class="note">Prefer to give by check? Make it payable to Unmarked Ministries, Inc. and mail it to 217 Hobbs St, Suite 106, Tampa, FL 33619.</p>
+  </section>
 </div>
 </main>
 
