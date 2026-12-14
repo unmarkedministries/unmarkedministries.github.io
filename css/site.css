@@ -51,5 +51,6 @@
 .site-footer .sf-legal-links{margin-top:10px}
 @media (max-width:640px){.site-footer{padding:56px 0 40px}.site-footer .sf-inner{padding:0 22px}}
 .site-footer .sf-phone{white-space:nowrap}
+.site-footer .sf-nowrap{white-space:nowrap}
 @media (max-width:640px){.site-footer .sf-phone{display:block}}
 @media print{.site-header{position:static;border:0}.site-header .nav-links,.site-header .menu-btn{display:none!important}.site-header .sh-inner{padding:0 0 12px}.site-footer{display:none!important}}
