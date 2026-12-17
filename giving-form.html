@@ -74,6 +74,16 @@ input:focus{outline:2px solid #7FA9A3;border-color:#7FA9A3}
 @media (max-width:760px){.need{padding:28px 22px}.need-top,.need-points{grid-template-columns:minmax(0,1fr)}.need-goal b{font-size:44px}}
 @media (prefers-reduced-motion:reduce){.need-goal .bar i{transition:none}}
 /* Print: a clean, signable paper form */
+.community-lede{font-family:Lora,Georgia,serif;font-style:italic;font-size:20px;line-height:1.55;color:var(--teal);max-width:760px;margin:4px 0 0}
+.rally{display:flex;flex-direction:column;gap:20px}
+.rally-grid{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:860px){.rally-grid{grid-template-columns:minmax(0,1fr)}}
+.rally-card{background:var(--mist);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.rally-card h3{font-size:20px}
+.rally-card p{margin:0}
+.btn.line{background:#fff;color:var(--teal);font-size:16px;padding:11px 22px;margin-top:6px}
+.btn.line:hover{background:var(--teal);color:#fff}
+.share-msg{font-size:14px;color:var(--gold-dk);min-height:1em}
 .give-online{background:#fff;border:3px solid var(--gold);border-radius:22px;padding:40px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
 .give-online h2{border:0;padding:0;font-size:clamp(28px,4vw,36px);color:var(--teal)}
 .give-online p{max-width:560px}
@@ -133,9 +143,10 @@ input:focus{outline:2px solid #7FA9A3;border-color:#7FA9A3}
 <main>
 <div class="sheet">
   <div style="display:flex;flex-direction:column;gap:12px">
-    <p class="eyebrow">Unmarked Ministries, Inc.</p>
-    <h1>Give</h1>
-    <p class="screen-only note">Every gift helps survivors of sex trafficking live unmarked and free. Individuals, families, churches, and businesses are all welcome.</p>
+    <p class="eyebrow">A Tampa Bay Community Fundraiser</p>
+    <h1>Together for Her. Together for Our City.</h1>
+    <p class="screen-only community-lede">This is our community coming together. Neighbors, families, churches, and businesses across Tampa Bay are giving side by side to bring peace to our city and to support the women healing from sex trafficking.</p>
+    <p class="screen-only note">Every gift, of any size, is part of it.</p>
   </div>
 
   <section class="need" id="first-need" aria-labelledby="need-title">
@@ -163,6 +174,14 @@ input:focus{outline:2px solid #7FA9A3;border-color:#7FA9A3}
     <p class="need-close">When a woman watches the last mark fade, it will be because this community said yes.</p>
   </section>
 
+  <section class="rally screen-only" aria-labelledby="rally-title">
+    <h2 id="rally-title">Bring Your Community Along</h2>
+    <div class="rally-grid">
+      <div class="rally-card"><h3>Give Together</h3><p>Gather your family, small group, or church and give as one. Together, your gift can fill a seat.</p></div>
+      <div class="rally-card"><h3>Invite Your Business</h3><p>Ask your workplace to give, or to match what your team raises for the women of our city.</p></div>
+      <div class="rally-card"><h3>Share the Story</h3><p>Send this page to a friend. Every neighbor who says yes brings peace a little closer.</p><button type="button" class="btn line" id="share-btn">Share this page</button><p class="share-msg" id="share-msg" role="status"></p></div>
+    </div>
+  </section>
   <section style="display:flex;flex-direction:column;gap:16px">
     <h2>About Unmarked Ministries, Inc.</h2>
     <p class="mission">Unmarked Ministries, Inc. exists to bring healing, freedom, and restored identity to survivors of sex trafficking. Through partnerships with licensed Laser Technicians and Medical Professionals, we provide professional tattoo removal services, erasing the marks of exploitation at no cost to survivors. We walk alongside each woman as she reclaims her body, her dignity, and her God-given future.</p>
@@ -184,9 +203,9 @@ input:focus{outline:2px solid #7FA9A3;border-color:#7FA9A3}
   </section>
 
   <section class="give-online" id="give-form" aria-labelledby="give-online-title">
-    <p class="eyebrow">The Founding Campaign</p>
+    <p class="eyebrow">Our Community Fundraiser</p>
     <h2 id="give-online-title">Be One of the&nbsp;120</h2>
-    <p>Give securely online through Givebutter, our giving partner. Your tax receipt arrives by email.</p>
+    <p>Join your neighbors across Tampa Bay. Give securely online through Givebutter, our giving partner, and your tax receipt arrives by email.</p>
     <a class="btn solid" href="https://givebutter.com/unmarked-founding-campaign" target="_blank" rel="noopener">Give now</a>
     <p class="note">Prefer to give by check? Make it payable to Unmarked Ministries, Inc. and mail it to 217 Hobbs St, Suite 106, Tampa, FL 33619.</p>
   </section>
@@ -225,5 +244,13 @@ var FL_REG_NUMBER = "CH 150143";
 {const d=document.querySelector('input[name="Date"]');if(d&&!d.value){const t=new Date();d.placeholder=(t.getMonth()+1+'').padStart(2,'0')+'/'+(t.getDate()+'').padStart(2,'0')+'/'+t.getFullYear();}}
 </script>
 <script src="js/site.js?v=2"></script>
+<script>
+(function(){var b=document.getElementById('share-btn'),m=document.getElementById('share-msg');if(!b)return;
+var url='https://unmarkedministries.org/giving-form.html',t='Join our community fundraiser for Unmarked Ministries, Inc.';
+b.addEventListener('click',function(){
+ if(navigator.share){navigator.share({title:t,text:t,url:url}).catch(function(){});return;}
+ if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){m.textContent='Link copied. Thank you for sharing!';},function(){m.textContent=url;});}else{m.textContent=url;}
+});})();
+</script>
 </body>
 </html>
