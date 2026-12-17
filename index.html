@@ -13,7 +13,7 @@
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
 <style>
 :root{
   --teal:#2F5D5A; --teal-dk:#24403E; --teal-mid:#3E6E6A; --sea:#7FA9A3;
@@ -48,11 +48,10 @@ section{padding:104px 0}
 .btn-ghost:hover{background:rgba(255,255,255,.12)}
 .grid{display:grid;gap:32px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
 
-/* statement band */
-section.statement-band{background:var(--teal-dk);padding:36px 0}
-.statement-band p{margin:0 auto;max-width:960px;text-align:center;font-family:Lora,Georgia,serif;font-weight:600;font-size:clamp(22px,3vw,32px);line-height:1.35;color:#fff}
-.statement-band span{color:var(--gold-lt)}
-@media (max-width:640px){section.statement-band{padding:28px 0}}
+/* top statement */
+.statement p{margin:0 auto 64px;max-width:900px;padding-bottom:40px;border-bottom:1px solid var(--gold);text-align:center;font-family:Lora,Georgia,serif;font-style:italic;font-weight:500;font-size:clamp(24px,3.2vw,34px);line-height:1.3;color:var(--teal)}
+.statement span{color:var(--gold-dk)}
+@media (max-width:640px){.statement p{margin-bottom:44px;padding-bottom:28px}}
 /* hero */
 .hero{display:flex;flex-wrap:wrap;align-items:center;gap:64px}
 .hero-copy{flex:1 1 480px;display:flex;flex-direction:column;gap:24px}
@@ -209,12 +208,10 @@ form button{justify-self:start;cursor:pointer;font-family:inherit}
 </header>
 
 <main>
-<section class="statement-band" aria-label="What we do">
-  <div class="wrap">
+<section id="top" class="mist">
+  <div class="wrap statement">
     <p>We remove the forced branding <span>(tattoos)</span> off of women healing from sex&nbsp;trafficking.</p>
   </div>
-</section>
-<section id="top" class="mist">
   <div class="wrap hero">
     <div class="hero-copy">
       <p class="eyebrow">Serving Tampa Bay</p>
