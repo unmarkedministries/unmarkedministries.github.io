@@ -184,8 +184,18 @@ section{padding:96px 0}
 //   kind is one of: "Founding Partner", "Monthly Partner", "Business Partner"
 // BUSINESSES: { name: "Business Name", note: "Business Partner · 2 seats", url: "https://...", logo: "images/partners/name.png" }
 var SEATS_FILLED = 23;
-var PARTNERS = [];
-var BUSINESSES = [];
+var PARTNERS = [
+  // listed in the order they gave, oldest first
+  { name: "Lisa Ward", kind: "Founding Partner" },
+  { name: "Deborah Adams", kind: "Founding Partner" },
+  { name: "Sarah Kortright", kind: "Founding Partner" },
+  { name: "Deborah Franklin", kind: "Founding Partner" },
+  { name: "Adam and Leah Barger", kind: "Founding Partner" },
+  { name: "HeartDance", kind: "Founding Partner" }
+];
+var BUSINESSES = [
+  { name: "CR Fitness Holdings LLC", note: "Founding Business Partner" }
+];
 // =======================================================================
 {
   const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
