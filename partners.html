@@ -41,7 +41,8 @@ section{padding:96px 0}
 .head{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;margin-bottom:48px}
 .head h2{font-size:clamp(32px,4.4vw,44px)}
 .head p.sub{font-size:18px;line-height:1.65;color:var(--body);max-width:660px}
-.wall{display:grid;gap:22px;grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))}
+.wall{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
+.wall .plaque{flex:0 1 250px;min-width:0}
 .plaque{position:relative;background:#fff;border:1px solid #E7DDC8;border-radius:22px;padding:34px 26px 28px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;box-shadow:0 1px 0 rgba(36,64,62,.03),0 10px 30px -18px rgba(36,64,62,.25)}
 .plaque::before{content:"";position:absolute;inset:7px;border:1px solid #F1E8D6;border-radius:16px;pointer-events:none}
 .plaque .pearl{width:46px;height:46px}
@@ -53,13 +54,16 @@ section{padding:96px 0}
 .plaque.open .name{color:var(--gold-dk);font-size:20px}
 .plaque.open a{font-size:15px}
 
+.empty[hidden],.wall[hidden],.bizgrid[hidden]{display:none!important}
 .empty{max-width:720px;margin:0 auto;background:var(--cream);border-radius:24px;padding:48px 40px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
 .empty p{font-family:Lora,Georgia,serif;font-style:italic;font-size:21px;line-height:1.6;color:var(--teal)}
 .empty small{font-size:15px;color:var(--body)}
 
 /* businesses */
 .biz{background:var(--cream)}
-.bizgrid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr))}
+.bizgrid{display:flex;flex-wrap:wrap;justify-content:center;gap:22px}
+.bizgrid .bcard{flex:0 1 250px;min-width:0}
+@media (max-width:640px){.wall .plaque,.bizgrid .bcard{flex-basis:100%}}
 .bcard{background:#fff;border-radius:18px;padding:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;min-height:150px;border-top:3px solid var(--gold)}
 .bcard img{max-width:180px;max-height:70px;object-fit:contain}
 .bcard .name{font-family:Lora,Georgia,serif;font-size:22px;color:var(--teal)}
@@ -211,7 +215,7 @@ var BUSINESSES = [
   const wall=document.getElementById('wall');
   if(PARTNERS.length){
     const list=[...PARTNERS].sort((a,b)=>(a.seat||999)-(b.seat||999));
-    let h=list.map((p,i)=>`<div class="plaque" style="animation-delay:${Math.min(i,12)*60}ms">${pearl}<span class="seat">${p.seat?'PARTNER '+String(p.seat).padStart(2,'0')+' OF 120':'FOUNDING PARTNER'}</span><span class="name">${esc(p.name)}</span><span class="kind">${esc(p.kind||'Founding Partner')}</span></div>`).join('');
+    let h=list.map((p,i)=>`<div class="plaque" style="animation-delay:${Math.min(i,12)*60}ms">${pearl}<span class="seat">${p.seat?'PARTNER '+String(p.seat).padStart(2,'0')+' OF 120':'FOUNDING PARTNER'}</span><span class="name">${esc(p.name)}</span>${(p.kind&&(p.seat||p.kind!=='Founding Partner'))?`<span class="kind">${esc(p.kind)}</span>`:''}</div>`).join('');
     h+=`<div class="plaque open">${pearl}<span class="seat">YOUR SEAT</span><span class="name">This pearl is waiting for you</span><a href="giving-form.html">Claim your seat</a></div>`;
     wall.innerHTML=h;
   } else { wall.hidden=true; document.getElementById('wall-empty').hidden=false; }
